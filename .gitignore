@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Databricks
+.databricks/
+*.dbc
+
+# Data outputs (generated data is recreated by notebook 01)
+*.parquet
+*.delta
+_delta_log/
+landing/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets / local config
+.env
+*.secret
