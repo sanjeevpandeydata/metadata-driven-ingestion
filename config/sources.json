@@ -1,0 +1,46 @@
+[
+    {
+        "enabled": true,
+        "load_type": "FULL",
+        "primary_key": "customer_id",
+        "schema_policy": "STRICT",
+        "source_location": "/Volumes/main/ingestion_framework/landing/customers/",
+        "source_name": "customers",
+        "source_type": "CSV",
+        "target_table": "bronze_customers",
+        "watermark_column": null
+    },
+    {
+        "enabled": true,
+        "load_type": "INCREMENTAL",
+        "primary_key": "order_id",
+        "schema_policy": "EVOLVE",
+        "source_location": "/Volumes/main/ingestion_framework/landing/orders/",
+        "source_name": "orders",
+        "source_type": "JSON",
+        "target_table": "bronze_orders",
+        "watermark_column": "updated_at"
+    },
+    {
+        "enabled": true,
+        "load_type": "INCREMENTAL",
+        "primary_key": "product_id",
+        "schema_policy": "STRICT",
+        "source_location": "main.ingestion_framework.src_products",
+        "source_name": "products",
+        "source_type": "JDBC_TABLE",
+        "target_table": "bronze_products",
+        "watermark_column": "modified_ts"
+    },
+    {
+        "enabled": true,
+        "load_type": "INCREMENTAL",
+        "primary_key": "event_id",
+        "schema_policy": "EVOLVE",
+        "source_location": "/Volumes/main/ingestion_framework/landing/clickstream/",
+        "source_name": "clickstream",
+        "source_type": "REST_PAYLOAD",
+        "target_table": "bronze_clickstream",
+        "watermark_column": "event_ts"
+    }
+]
